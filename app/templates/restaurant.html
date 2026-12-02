@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ name }} – Customer reviews | TasteTrail</title>
+    <link rel="stylesheet" href="/static/css/style.css?v={{ v }}">
+    <script src="/static/js/common.js?v={{ v }}" defer></script>
+    <script src="/static/js/restaurant.js?v={{ v }}" defer></script>
+</head>
+<body>
+    <header class="navbar">
+        <a class="logo" href="/">TasteTrail<span>.</span></a>
+        <span class="nav-label">CUSTOMER REVIEWS</span>
+    </header>
+
+    <main class="restaurant-page">
+        <a class="back-link" href="{{ return_url }}">&larr; Back to search</a>
+        <div class="eyebrow">RESTAURANT</div>
+        <h1 class="restaurant-title">{{ name }}</h1>
+        <p class="restaurant-location">{{ location }}</p>
+
+        <div id="review-panel" class="review-panel restaurant-panel" aria-live="polite">
+            <p class="review-note">Loading customer reviews…</p>
+        </div>
+
+        <p class="disclaimer">
+            Customer ratings and reviews come from Google Maps through the OpenWeb Ninja API and are written by
+            the public, not by TasteTrail; only a sample of reviews is shown. The best-dishes list is worked out
+            from those reviews and is only as reliable as the sample.
+        </p>
+    </main>
+
+    <footer>
+        <a class="logo" href="/">TasteTrail<span>.</span></a>
+        <p>Find your next favourite place to eat.</p>
+    </footer>
+</body>
+</html>

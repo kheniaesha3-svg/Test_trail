@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Finder</title>
+    <link rel="stylesheet" href="/static/css/style.css?v={{ v }}">
+    <script src="/static/js/common.js?v={{ v }}" defer></script>
+    <!-- The search page scripts share one scope and must load in this order (restore.js last). -->
+    <script src="/static/js/state.js?v={{ v }}" defer></script>
+    <script src="/static/js/card-details.js?v={{ v }}" defer></script>
+    <script src="/static/js/reviews.js?v={{ v }}" defer></script>
+    <script src="/static/js/filters.js?v={{ v }}" defer></script>
+    <script src="/static/js/review-panel.js?v={{ v }}" defer></script>
+    <script src="/static/js/compare.js?v={{ v }}" defer></script>
+    <script src="/static/js/cards.js?v={{ v }}" defer></script>
+    <script src="/static/js/location.js?v={{ v }}" defer></script>
+    <script src="/static/js/search.js?v={{ v }}" defer></script>
+    <script src="/static/js/occasion.js?v={{ v }}" defer></script>
+    <script src="/static/js/sidebar.js?v={{ v }}" defer></script>
+    <script src="/static/js/restore.js?v={{ v }}" defer></script>
+</head>
+<body>
+    <aside id="side-panel" class="side-panel" aria-label="Quick menu">
+        <div class="side-brand">
+            <a class="side-logo" href="/">TasteTrail<span>.</span></a>
+            <button id="side-close" class="side-close" type="button" aria-label="Hide menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        </div>
+
+        <div class="side-where">
+            <span class="side-where-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+            <span class="side-where-text"><small>SEARCHING IN</small><strong id="side-where-text">Gandhinagar</strong></span>
+            <button id="side-change-where" class="side-change" type="button">Change</button>
+        </div>
+
+        <nav class="side-nav" aria-label="Search options">
+            <h2 class="side-group">Search your way</h2>
+            <button class="side-item" type="button" data-action="cuisine" data-tone="orange">
+                <span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v7a3 3 0 0 0 3 3v8"/><path d="M8 3v7"/><path d="M11 3v7a3 3 0 0 1-3 3"/><path d="M18 3c-2.2 1.4-3 4-3 7 0 2 1 3 3 3v8"/></svg></span>
+                <span class="side-text"><strong>By cuisine &amp; area</strong><small>Pick a city, area and what you crave</small></span>
+                
+            </button>
+            <button class="side-item" type="button" data-action="name" data-tone="blue">
+                <span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+                <span class="side-text"><strong>By restaurant name</strong><small>Know the place? Type its name</small></span>
+                
+            </button>
+            <button class="side-item" type="button" data-action="occasion" data-tone="purple">
+                <span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v9H5v-9"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>
+                <span class="side-text"><strong>For your occasion</strong><small>Birthday, date, family dinner and more</small></span>
+                
+            </button>
+
+            <h2 class="side-group">Quick finds</h2>
+            <button class="side-item" type="button" data-action="nearest" data-tone="teal">
+                <span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+                <span class="side-text"><strong>Nearest restaurants <span class="side-badge">Location</span></strong><small>Closest first, from your location</small></span>
+            </button>
+            <button class="side-item" type="button" data-action="toprated" data-tone="amber">
+                <span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4L2.8 9.5l6.4-.9z"/></svg></span>
+                <span class="side-text"><strong>Top rated <span class="side-badge">Credits</span></strong><small>4.0★ and above, best-reviewed first</small></span>
+            </button>
+            <button class="side-item" type="button" data-action="veg" data-tone="green">
+                <span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-6 5.5-9 16-9 0 10.5-3 16-9 16z"/><path d="M4 21c3-6 6-9.5 10-11"/></svg></span>
+                <span class="side-text"><strong>Veg friendly</strong><small>Hides places known to be non-veg</small></span>
+                
+            </button>
+            <button class="side-item" type="button" data-action="surprise" data-tone="pink">
+                <span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/></svg></span>
+                <span class="side-text"><strong>Surprise me</strong><small>One random pick, can&rsquo;t-decide mode</small></span>
+                
+            </button>
+
+            <h2 class="side-group">Popular cravings</h2>
+            <div class="side-chips">
+                <button class="side-chip" type="button" data-food="Gujarati food">Gujarati thali</button>
+                <button class="side-chip" type="button" data-food="Street food">Street food</button>
+                <button class="side-chip" type="button" data-food="Cafe and bakery">Cafés &amp; bakery</button>
+                <button class="side-chip" type="button" data-food="Pizza">Pizza</button>
+                <button class="side-chip" type="button" data-food="South Indian food">South Indian</button>
+                <button class="side-chip" type="button" data-food="Chinese food">Chinese</button>
+                <button class="side-chip" type="button" data-food="Fast food">Fast food</button>
+                <button class="side-chip" type="button" data-food="Italian food">Italian</button>
+            </div>
+
+            <h2 class="side-group">Tools</h2>
+            <button class="side-item" type="button" data-action="compare" data-tone="slate">
+                <span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M6 21h12"/><path d="M5 7h14"/><path d="m5 7-3 7a3.5 3.5 0 0 0 6 0z"/><path d="m19 7-3 7a3.5 3.5 0 0 0 6 0z"/></svg></span>
+                <span class="side-text"><strong>Compare restaurants</strong><small>Tick 2&ndash;3 cards, see them side by side</small></span>
+                
+            </button>
+            <button class="side-item" type="button" data-action="reset" data-tone="slate">
+                <span class="side-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+                <span class="side-text"><strong>Reset filters</strong><small>Show every restaurant again</small></span>
+                
+            </button>
+        </nav>
+
+        <p id="side-note" class="side-note" role="status" aria-live="polite"></p>
+        <p class="side-foot"><b>Tip:</b> quick finds use the city and area shown above. <b>Credits</b> = uses Google review credits.</p>
+    </aside>
+    <div id="side-backdrop" class="side-backdrop" hidden></div>
+
+    <header class="navbar">
+        <div class="nav-left">
+            <button id="side-open" class="side-toggle" type="button" aria-controls="side-panel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg><span>Menu</span></button>
+            <a class="logo" href="/">TasteTrail<span>.</span></a>
+        </div>
+        <span class="nav-label">RESTAURANT FINDER</span>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="eyebrow">YOUR NEXT GREAT MEAL STARTS HERE</div>
+            <h1>Find food worth<br><span>going out for.</span></h1>
+            <p class="hero-description">
+                Discover restaurants near your favourite places.
+                Search by location and the food you love.
+            </p>
+
+            <form id="search-form" class="search-panel">
+                <div class="field">
+                    <label for="city">CITY</label>
+                    <select id="city" name="city" required>
+                        <option value="Ahmedabad">Ahmedabad</option>
+                        <option value="Anand">Anand</option>
+                        <option value="Bharuch">Bharuch</option>
+                        <option value="Bhavnagar">Bhavnagar</option>
+                        <option value="Bhuj">Bhuj</option>
+                        <option value="Gandhinagar" selected>Gandhinagar</option>
+                        <option value="Jamnagar">Jamnagar</option>
+                        <option value="Junagadh">Junagadh</option>
+                        <option value="Mehsana">Mehsana</option>
+                        <option value="Morbi">Morbi</option>
+                        <option value="Nadiad">Nadiad</option>
+                        <option value="Porbandar">Porbandar</option>
+                        <option value="Rajkot">Rajkot</option>
+                        <option value="Surat">Surat</option>
+                        <option value="Vadodara">Vadodara</option>
+                        <option value="Vapi">Vapi</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="area">AREA</label>
+                    <select id="area" name="area">
+                        <option value="">Any area</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="restaurant-name">RESTAURANT NAME (OPTIONAL)</label>
+                    <input
+                        id="restaurant-name"
+                        name="restaurant_name"
+                        type="text"
+                        maxlength="150"
+                        placeholder="e.g. Honest, Domino’s, McDonald’s"
+                        autocomplete="off"
+                    >
+                    <small class="field-hint">Enter a name to search for that restaurant instead of filtering by cuisine.</small>
+                </div>
+
+                <div class="field">
+                    <label for="food">WHAT ARE YOU CRAVING?</label>
+                    <input
+                        id="food"
+                        name="food"
+                        type="text"
+                        maxlength="100"
+                        value="Any cuisine"
+                        placeholder="Choose or type a cuisine"
+                        autocomplete="off"
+                        list="food-options"
+                        required
+                    >
+                    <datalist id="food-options">
+                        <option value="Any cuisine"></option>
+                        <option value="Indian food"></option>
+                        <option value="Gujarati food"></option>
+                        <option value="North Indian food"></option>
+                        <option value="South Indian food"></option>
+                        <option value="Chinese food"></option>
+                        <option value="Italian food"></option>
+                        <option value="Pizza"></option>
+                        <option value="Fast food"></option>
+                        <option value="Street food"></option>
+                        <option value="Cafe and bakery"></option>
+                        <option value="Other"></option>
+                    </datalist>
+                </div>
+
+                <button id="search-button" type="submit">
+                    <span>Find restaurants</span>
+                    <span aria-hidden="true">→</span>
+                </button>
+            </form>
+
+            <section class="occasion-panel" aria-labelledby="occasion-heading">
+                <div class="occasion-panel-heading">
+                    <p class="eyebrow">PLAN A MEAL FOR THE MOMENT</p>
+                    <h2 id="occasion-heading">Find restaurants for your occasion</h2>
+                    <p>Tell us the occasion, where, how many of you are coming and your budget. We rank real restaurants from the map for your plan and add recommendations from the web when available.</p>
+                </div>
+                <form id="occasion-form" class="occasion-form">
+                    <div class="field">
+                        <label for="occasion">OCCASION</label>
+                        <select id="occasion" name="occasion" required>
+                            <option value="" selected disabled>Select an occasion</option>
+                            <option value="Birthday Party">Birthday Party</option>
+                            <option value="Romantic Date">Romantic Date</option>
+                            <option value="Anniversary">Anniversary</option>
+                            <option value="Family Dinner">Family Dinner</option>
+                            <option value="Friends Gathering">Friends Gathering</option>
+                            <option value="Business Meeting">Business Meeting</option>
+                            <option value="Graduation Party">Graduation Party</option>
+                            <option value="Casual Outing">Casual Outing</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="occasion-location">CITY OR AREA</label>
+                        <input id="occasion-location" name="location" type="text" maxlength="150" placeholder="e.g. Gandhinagar or Satellite, Ahmedabad" list="occasion-city-options" autocomplete="off" required>
+                        <datalist id="occasion-city-options">
+                            <option value="Ahmedabad"></option>
+                            <option value="Anand"></option>
+                            <option value="Bharuch"></option>
+                            <option value="Bhavnagar"></option>
+                            <option value="Bhuj"></option>
+                            <option value="Gandhinagar"></option>
+                            <option value="Jamnagar"></option>
+                            <option value="Junagadh"></option>
+                            <option value="Mehsana"></option>
+                            <option value="Morbi"></option>
+                            <option value="Nadiad"></option>
+                            <option value="Porbandar"></option>
+                            <option value="Rajkot"></option>
+                            <option value="Surat"></option>
+                            <option value="Vadodara"></option>
+                            <option value="Vapi"></option>
+                        </datalist>
+                    </div>
+                    <div class="field">
+                        <label for="occasion-food">FOOD PREFERENCE (OPTIONAL)</label>
+                        <input id="occasion-food" name="food" type="text" maxlength="100" placeholder="e.g. Gujarati, Italian">
+                    </div>
+                    <div class="field">
+                        <label for="occasion-budget">BUDGET / PERSON (₹)</label>
+                        <input id="occasion-budget" name="budget" type="number" min="1" max="100000" step="1" placeholder="e.g. 1000">
+                    </div>
+                    <div class="field">
+                        <label for="occasion-people">NUMBER OF PEOPLE</label>
+                        <input id="occasion-people" name="people" type="number" min="1" max="500" step="1" placeholder="e.g. 6">
+                    </div>
+                    <button id="occasion-search-button" type="submit">
+                        <span>Find occasion restaurants</span><span aria-hidden="true">→</span>
+                    </button>
+                </form>
+                <p class="occasion-hint">The fit is an estimate from map data (type of place, name, seating and other tags) and from web pages when available. A group size of 8 or more favours places with room for you; the budget is matched from the type of place, since the map has no prices. Always confirm facilities, availability and prices with the restaurant.</p>
+            </section>
+
+            <div class="location-control">
+                <button id="location-button" type="button">
+                    Use my location for distances
+                </button>
+                <span id="location-status" role="status" aria-live="polite">
+                    Optional: allow location access to see how far away each restaurant is.
+                </span>
+            </div>
+
+            <section id="filter-tools" class="filter-panel" aria-label="Filters">
+                <div class="filter-panel-head">
+                    <strong>Filters</strong>
+                    <span>Optional. Choose what you want, then press <b>Apply filters</b> (or <b>Find restaurants</b>).</span>
+                </div>
+                <div class="filter-row">
+                    <label class="filter-field" for="min-rating">
+                        Minimum rating
+                        <select id="min-rating">
+                            <option value="0">any rating</option>
+                            <option value="3.5">3.5 ★ and above</option>
+                            <option value="4">4.0 ★ and above</option>
+                            <option value="4.5">4.5 ★ and above</option>
+                        </select>
+                    </label>
+                    <label class="filter-field" for="distance-filter">
+                        Distance
+                        <select id="distance-filter">
+                            <option value="0">any distance</option>
+                            <option value="1">within 1 km</option>
+                            <option value="3">within 3 km</option>
+                            <option value="5">within 5 km</option>
+                            <option value="10">within 10 km</option>
+                        </select>
+                    </label>
+                    <label class="filter-field" for="diet-filter">
+                        Food preference
+                        <select id="diet-filter">
+                            <option value="all">all</option>
+                            <option value="veg">Veg friendly</option>
+                            <option value="nonveg">Non-veg available</option>
+                        </select>
+                    </label>
+                    <div class="filter-actions">
+                        <button id="apply-filters" type="button">Apply filters</button>
+                        <button id="clear-filters" class="link-button" type="button">Reset</button>
+                    </div>
+                </div>
+                <p class="filter-hint">Distance uses your location: we will ask for permission when you choose it.</p>
+                <p id="filter-status" class="filter-status" role="status" aria-live="polite"></p>
+            </section>
+        </section>
+
+        <section class="results-section">
+            <div class="results-heading">
+                <div>
+                    <p class="eyebrow">YOUR DISCOVERIES</p>
+                    <h2 id="results-title">Ready to explore?</h2>
+                </div>
+                <span id="result-count" class="result-count"></span>
+            </div>
+
+            <div id="status" class="status" role="status" aria-live="polite">
+                Enter your location and food preference to get started.
+            </div>
+
+            <div id="review-tools" class="review-tools" hidden>
+                <div class="review-tools-main">
+                    <button id="rank-button" type="button">⭐ Rank by customer reviews</button>
+                </div>
+                <p id="review-tools-status" class="review-tools-status" role="status" aria-live="polite">
+                    Checks Google customer ratings for 10 restaurants at a time, puts the best-reviewed first and removes places Google lists as permanently closed.
+                    Or open <strong>Customer reviews</strong> on any card to read what diners wrote.
+                </p>
+            </div>
+
+            <div class="diet-legend" aria-label="Food type signs">
+                <span class="diet-item"><span class="diet-mark veg" aria-hidden="true"><i></i></span> Veg options (non-veg not listed)</span>
+                <span class="diet-item"><span class="diet-mark nonveg" aria-hidden="true"><i></i></span> Non-Veg</span>
+                <span class="diet-item"><span class="diet-mark veg" aria-hidden="true"><i></i></span><span class="diet-mark nonveg" aria-hidden="true"><i></i></span> Veg &amp; Non-Veg</span>
+                <span class="diet-item"><span class="diet-mark unknown" aria-hidden="true"><i></i></span> Not listed</span>
+                <small>A dashed sign ("Likely") means typical for that kind of food but not confirmed. Many places don't list this at all, so always confirm with the restaurant.</small>
+            </div>
+
+            <div id="results" class="results-grid"></div>
+
+            <section id="web-picks" class="web-picks" hidden aria-label="More suggestions from the web"></section>
+
+            <p class="disclaimer">
+                Restaurants come from OpenStreetMap, a community-edited map, so a few places may be missing. Ratings, when shown, are found by web search (Tavily) and read by an AI model (Groq) from a public page, with the source linked; always confirm on Google Maps.
+                Customer ratings and reviews (the "Customer reviews" button) come from Google Maps through the
+                OpenWeb Ninja API and are written by the public, not by TasteTrail; only a sample of reviews is shown.
+                Distances are approximate, straight-line estimates. Verify
+                restaurant details with the source.
+                Map data &copy;
+                <a href="https://www.openstreetmap.org/copyright"
+                   target="_blank" rel="noopener noreferrer">
+                    OpenStreetMap contributors
+                </a>.
+            </p>
+        </section>
+    </main>
+
+    <div id="compare-bar" class="compare-bar" hidden>
+        <span id="compare-count">Compare: 0/3 selected</span>
+        <button id="compare-open" type="button" disabled>Compare restaurants</button>
+        <button id="compare-clear" class="link-button" type="button">Clear</button>
+    </div>
+
+    <div id="compare-modal" class="compare-modal" aria-hidden="true">
+        <section class="compare-sheet" role="dialog" aria-modal="true" aria-label="Compare restaurants">
+            <div class="reviews-sheet-header">
+                <span>COMPARE RESTAURANTS</span>
+                <button id="compare-close" class="reviews-close" type="button" aria-label="Close comparison">&times;</button>
+            </div>
+            <div id="compare-body" class="compare-body"></div>
+        </section>
+    </div>
+
+    <div id="reviews-modal" class="reviews-modal" aria-hidden="true">
+        <section class="reviews-sheet" role="dialog" aria-modal="true" aria-label="Customer reviews">
+            <div class="reviews-sheet-header">
+                <span>RESTAURANT DETAILS</span>
+                <button id="close-reviews" class="reviews-close" type="button" aria-label="Close customer reviews">&times;</button>
+            </div>
+            <iframe id="reviews-frame" title="Restaurant customer reviews" loading="lazy"></iframe>
+        </section>
+    </div>
+
+    <footer>
+        <a class="logo" href="/">TasteTrail<span>.</span></a>
+        <p>Find your next favourite place to eat.</p>
+    </footer>
+</body>
+</html>

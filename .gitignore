@@ -1,0 +1,17 @@
+# Secrets and personal settings
+.env
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Saved map data and the review-credit counter (rebuilt automatically)
+.cache/
+
+# Editors and systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
